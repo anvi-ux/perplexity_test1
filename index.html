@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="stars"></div>
+
+  <main class="app">
+    <!-- SCREEN 1: PASSWORD -->
+    <section class="screen active" id="screen-password">
+      <div class="hero-card">
+        <div class="ribbon">F1 EDITION</div>
+        <h1>START THE RACE</h1>
+        <p class="subtitle">Enter the passcode to unlock your birthday surprise.</p>
+        <div class="password-box">
+          <input type="password" id="passwordInput" maxlength="4" placeholder="0000" />
+          <button id="unlockBtn">Unlock</button>
+        </div>
+        <p class="hint">Hint: your special date.</p>
+        <p class="error" id="passwordError"></p>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: CAMERA -->
+    <section class="screen" id="screen-camera">
+      <div class="topbar">
+        <div class="logo">PIT LANE</div>
+        <div class="lap">Lap 01</div>
+      </div>
+
+      <div class="stage camera-stage">
+        <div class="stage-title">Click the camera to reveal a photo</div>
+
+        <button class="camera-btn" id="cameraBtn">
+          <div class="camera-body">
+            <div class="camera-lens"></div>
+            <div class="camera-flash"></div>
+          </div>
+          <span>CLICK</span>
+        </button>
+
+        <div class="photo-popup hidden" id="photoPopup">
+          <img src="assets/your-photo.jpg" alt="Special photo" id="mainPhoto" />
+          <button class="next-btn" id="toGiftsBtn">Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: GIFTS -->
+    <section class="screen" id="screen-gifts">
+      <div class="topbar">
+        <div class="logo">TRACK MAP</div>
+        <div class="lap">Choose a gift</div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-title">Drive to one of the three gifts</div>
+
+        <div class="track">
+          <div class="track-line"></div>
+
+          <div class="car" id="car">🏎️</div>
+
+          <div class="gifts">
+            <div class="gift gift1" data-gift="letter">
+              <div class="gift-box">🎁</div>
+              <p>Gift 1</p>
+            </div>
+            <div class="gift gift2" data-gift="memories">
+              <div class="gift-box">🎁</div>
+              <p>Gift 2</p>
+            </div>
+            <div class="gift gift3" data-gift="song">
+              <div class="gift-box">🎁</div>
+              <p>Gift 3</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4A: LETTER -->
+    <section class="screen" id="screen-letter">
+      <div class="topbar">
+        <div class="logo">HANDMADE LETTER</div>
+        <div class="lap">Love note</div>
+      </div>
+
+      <div class="stage letter-stage">
+        <div class="letter-card">
+          <img src="assets/memory1.jpg" alt="Cute top photo" class="letter-top-photo" />
+          <div class="paper">
+            <h2>My Love,</h2>
+            <p>
+              Every moment with you feels like a beautiful race I never want to end.
+              You make life warmer, brighter, and full of joy.
+            </p>
+            <p>
+              Happy Birthday, my favorite person. I hope this day feels as special as you are to me.
+            </p>
+            <p class="signature">Forever yours</p>
+          </div>
+          <button class="next-btn" id="toMemoriesBtn">Open little camera</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4B: MEMORIES -->
+    <section class="screen" id="screen-memories">
+      <div class="topbar">
+        <div class="logo">MEMORY CAM</div>
+        <div class="lap">Replay</div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-title">Press the camera to view your memories</div>
+
+        <div class="mini-camera" id="miniCamera">📷</div>
+
+        <div class="memories hidden" id="memoriesPanel">
+          <div class="memory-track">
+            <img src="assets/memory1.jpg" alt="Memory 1" />
+            <img src="assets/memory2.jpg" alt="Memory 2" />
+            <img src="assets/memory3.jpg" alt="Memory 3" />
+          </div>
+          <div class="love-text">
+            <p>Every memory with you is my favorite.</p>
+            <p>You are my happy place, my biggest smile, and my sweetest song.</p>
+          </div>
+          <button class="next-btn" id="toSongBtn">Hear our song</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4C: SONG -->
+    <section class="screen" id="screen-song">
+      <div class="topbar">
+        <div class="logo">SOUND CHECK</div>
+        <div class="lap">Play</div>
+      </div>
+
+      <div class="stage song-stage">
+        <div class="song-card">
+          <h2>Our Song</h2>
+          <p>Tap play to listen.</p>
+          <audio id="birthdaySong" controls>
+            <source src="assets/song.mp3" type="audio/mpeg" />
+          </audio>
+          <button class="next-btn" id="toFinalBtn">Finish the race</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: FINAL -->
+    <section class="screen" id="screen-final">
+      <div class="final-glow"></div>
+      <div class="stage final-stage">
+        <h1>HAPPY BIRTHDAY</h1>
+        <p>You unlocked all three gifts.</p>
+
+        <div class="final-gifts">
+          <div>🎁</div>
+          <div>🎁</div>
+          <div>🎁</div>
+        </div>
+
+        <p class="final-note">Wishing you love, joy, and everything beautiful.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
